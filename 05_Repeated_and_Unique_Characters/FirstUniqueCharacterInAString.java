@@ -1,19 +1,22 @@
 public class FirstUniqueCharacterInAString {
-    static char findFirstNonRepeatedCharacter(String str){
+    static int findFirstNonRepeatedCharacter(String str){
         int[] freq = new int[26];
         for(int i = 0; i < str.length(); i++){
-            freq[str.charAt(i)]++;
+            freq[str.charAt(i) -'a']++;
         }
-        for(int i = 0; i < freq.length; i++){
-            if(freq[i] == 1){
-                return (char)('a'+i);
+        for(int i = 0; i < str.length(); i++){
+            if(freq[str.charAt(i)-'a'] ==1 ){
+                return i;
             }
         }
-        return ' ';
+        return -1;
     }
     public static void main(String[] args) {
-        String str = "programming";
-        char ch = findFirstNonRepeatedCharacter(str);
-        System.out.println(ch+" is the first non repeated character");
+        String str = "leetcode";
+        int value = findFirstNonRepeatedCharacter(str);
+        if(value == -1)
+            System.out.println("No unique character exist");
+        else
+            System.out.println((char)('a'+value)+" is our first unique character in string "+str);
     }
 }
